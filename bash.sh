@@ -1,3 +1,31 @@
+# Docker has specific installation instructions for each operating system.
+# Please refer to the official documentation at https://docker.com/get-started/
+
+# Pull the Node.js Docker image:
+docker pull node:26-slim
+
+# Create a Node.js container and start a Shell session:
+docker run -it --rm --entrypoint sh node:26-slim
+
+# Verify the Node.js version:
+node -v # Should print "v26.15.1".
+
+# Verify npm version:
+npm -v # Should print "11.21.3".
+# Download and install nvm:
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.42.0/install.sh | bash
+
+# in lieu of restarting the shell
+\. "$HOME/.nvm/nvm.sh"
+
+# Download and install Node.js:
+nvm install 26
+
+# Verify the Node.js version:
+node -v # Should print "v26.15.1".
+
+# Verify npm version:
+npm -v # Should print "11.21.3".
 man add-git package-lock.json
 git commit -m "Add package-lock.json for reproducible builds"
 git push
