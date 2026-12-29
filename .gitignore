@@ -1,0 +1,32 @@
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+credentials/
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Node and build outputs
+node_modules/
+dist/
+build/
+coverage/
+
+# Local IDE and OS state
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
