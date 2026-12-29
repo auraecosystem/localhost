@@ -93,3 +93,17 @@ curl -X DELETE http://localhost:404/_emulate/hooks/hook_abc123
 
   ssh -p 443 -R0:localhost:8000 pro.pinggy.io
 use:webapp4@outlook.com
+# Download and install nvm:
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.42.0/install.sh | bash
+
+# in lieu of restarting the shell
+\. "$HOME/.nvm/nvm.sh"
+
+# Download and install Node.js:
+nvm install 26
+
+# Verify the Node.js version:
+node -v # Should print "v26.15.1".
+
+# Verify npm version:
+npm -v # Should print "11.21.3".
