@@ -1,11 +1,12 @@
-[agent]
-default_model = "claude-cli/opus"
+# Non-secret local model routing configuration.
+# Supply credentials through the environment; never commit API keys.
 
-[providers.anthropic]
-api_key = "${ANTHROPIC_API_KEY}"
 [agent]
 default_model = "openai/qwen/qwen3.5-35b-a3b"
 
+[providers.anthropic]
+api_key = "${ANTHROPIC_API_KEY}"
+
 [providers.qubuhub]
-api_key = "lm-studio"
-base_url = "http://127.0.0.1:8000/v1"
+api_key = "${QUBUHUB_API_KEY}"
+base_url = "${QUBUHUB_BASE_URL}"
