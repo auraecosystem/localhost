@@ -18,7 +18,6 @@ This guide provides a end-to-end architectural walkthrough for building a zero-d
 
 The compiler pipeline operates through four discrete, well-defined stages:
 
-
 ```
 
 +------------------+     +-------------------+     +---------------------+     +----------------------+
