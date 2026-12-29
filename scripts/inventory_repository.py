@@ -38,7 +38,13 @@ def tracked_paths(root: Path = ROOT) -> list[str]:
 
 def summarize_paths(paths: Iterable[str], empty_paths: Iterable[str] = ()) -> dict:
     """Build a deterministic summary from repository-relative paths."""
-    normalized = sorted(set(p.replace("\\", "/").lstrip("./") for p in paths))
+    normalized = []
+    for item in paths:
+        path = item.replace("\\", "/")
+        if path.startswith("./"):
+            path = path[2:]
+        normalized.append(path)
+    normalized = sorted(set(normalized))
     extensions = Counter()
     manifests = []
     root_entries = set()
