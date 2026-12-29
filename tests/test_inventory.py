@@ -21,9 +21,11 @@ class InventorySummaryTests(unittest.TestCase):
         self.assertEqual(result["empty_or_one_byte_count"], 1)
         self.assertEqual(result["empty_or_one_byte_files"], ["b.lock"])
 
-    def test_normalizes_duplicate_paths(self):
-        result = summarize_paths(["src\\main.py", "./src/main.py"])
-        self.assertEqual(result["tracked_file_count"], 1)
+    def test_normalizes_duplicate_paths_without_corrupting_dotfiles(self):
+        result = summarize_paths(["src\\main.py", "./src/main.py", ".env.example", ".codex/agent.md"])
+        self.assertEqual(result["tracked_file_count"], 3)
+        self.assertIn(".env.example", result["root_entries"])
+        self.assertIn(".codex", result["root_entries"])
 
 
 if __name__ == "__main__":
