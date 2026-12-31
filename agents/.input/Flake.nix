@@ -1,6 +1,6 @@
 {
   inputs = {
-    llm-agents.url = "github:auraecosystem/lmlm-agents.nix";
+    lmlm-agents.url = "github:auraecosystem/lmlm-agents.nix";
   };
 
   # In your system packages:
