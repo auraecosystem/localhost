@@ -1,0 +1,61 @@
+
+{{- /*
+===============================================================================
+ LMLM / VALE DIAGNOSTIC ANNOTATION ENGINE
+===============================================================================
+
+ Engine      : Vale
+ Runtime     : Go text/template
+ Integration : GitHub Actions
+ Agent       : LMLM Diagnostic Agent
+
+ Features:
+   - Readability filtering
+   - Synthetic first-position filtering
+   - Severity normalization
+   - Source location annotations
+   - GitHub-compatible diagnostic output
+
+===============================================================================
+*/ -}}
+
+{{- range .Files -}}
+  {{- $file := .Path -}}
+
+  {{- range .Alerts -}}
+    {{- $line := .Line -}}
+    {{- $check := .Check -}}
+    {{- $severity := .Severity -}}
+    {{- $message := .Message -}}
+
+    {{- $col := 1 -}}
+    {{- if .Span -}}
+      {{- $col = index .Span 0 -}}
+    {{- end -}}
+
+    {{- /* Filter readability diagnostics */ -}}
+    {{- if not (hasPrefix $check "Readability") -}}
+
+      {{- /* Filter synthetic first-position diagnostic */ -}}
+      {{- if or (ne $line 1) (ne $col 1) -}}
+
+        {{- $title := $check | quote -}}
+
+        {{- /* Normalize severity */ -}}
+        {{- if eq $severity "error" -}}
+
+::error file={{ $file }},line={{ $line }},col={{ $col }},title={{ $title }}::{{ $message }}
+
+        {{- else if eq $severity "warning" -}}
+
+::warning file={{ $file }},line={{ $line }},col={{ $col }},title={{ $title }}::{{ $message }}
+
+        {{- else -}}
+
+::notice file={{ $file }},line={{ $line }},col={{ $col }},title={{ $title }}::{{ $message }}
+
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
