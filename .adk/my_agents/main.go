@@ -18,7 +18,7 @@ import (
 func main() {
     ctx := context.Background()
 
-    model, err := gemini.NewModel(ctx, "gemini-flash-latest", &genai.ClientConfig{
+    model, err := gemini.NewModel(ctx, "lmlm", &genai.ClientConfig{
         APIKey: os.Getenv("GOOGLE_API_KEY"),
     })
     if err != nil {
@@ -26,7 +26,7 @@ func main() {
     }
 
     timeAgent, err := llmagent.New(llmagent.Config{
-        Name:        "hello_time_agent",
+        Name:        "nexus",
         Model:       model,
         Description: "Tells the current time in a specified city.",
         Instruction: "You are a helpful assistant that tells the current time in a city.",
