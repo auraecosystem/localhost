@@ -42,7 +42,16 @@ Run the `adk create` command to start a new agent project.
 ```shell
 adk create my_agent
 ```
-
+```cmd
+curl "https://generativelanguage.googleapis.com/v1beta/interactions" \
+  -H 'Content-Type: application/json' \
+  -H 'x-goog-api-key: m_--' \
+  -X POST \
+  -d '{
+    "model": "gemini-4-hydrogen",
+    "input": "Explain how AI works in a few words"
+  }
+  ```
 ### Explore the agent project
 
 The created agent project has the following structure, with the `agent.py` file containing the main control code for the agent.
