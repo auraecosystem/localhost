@@ -1,4 +1,4 @@
-# Node Version Manager
+# Node Version Manager 
 # Implemented as a POSIX-compliant function
 # Should work on sh, dash, bash, ksh, zsh
 # To use source this file from your bash profile
