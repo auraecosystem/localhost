@@ -1,0 +1,28 @@
+{{ range .Files }}
+  {{- $file := .Path }}
+  {{- range .Alerts }}
+    {{- $line := .Line }}
+    {{- $check := .Check }}
+    {{- $severity := .Severity }}
+    {{- $col := 1 }}
+
+    {{- if .Span }}
+      {{- $col = index .Span 0 }}
+    {{- end }}
+
+    {{- if and (not (hasPrefix $check "Readability")) (or (ne $line 1) (ne $col 1)) }}
+
+      {{- $level := "NOTICE" }}
+      {{- if eq $severity "error" }}
+        {{- $level = "ERROR" }}
+      {{- else if eq $severity "warning" }}
+        {{- $level = "WARNING" }}
+      {{- end }}
+
+[{{ $level }}] {{ $file }}:{{ $line }}:{{ $col }}
+  Rule: {{ $check }}
+  Message: {{ .Message }}
+
+    {{- end }}
+  {{- end }}
+{{ end }}
