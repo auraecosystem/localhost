@@ -1,19 +1,21 @@
+
 {{- /*
 ===============================================================================
- LMLM / VALE DIAGNOSTIC ANNOTATION ENGINE
+ LMLM VALE GITHUB DIAGNOSTICS
 ===============================================================================
 
- Engine      : Vale
- Runtime     : Go text/template
- Integration : GitHub Actions
- Agent       : LMLM Diagnostic Agent
+ File: .github/templates/vale-github.tmpl
+
+ Engine: Vale
+ Runtime: Go text/template
+ Target: GitHub Actions
 
  Features:
-   - Readability filtering
-   - Synthetic first-position filtering
-   - Severity normalization
-   - Source location annotations
-   - GitHub-compatible diagnostic output
+   - Ignore readability diagnostics.
+   - Ignore synthetic line 1, column 1 diagnostics.
+   - Normalize diagnostic severity.
+   - Generate GitHub workflow annotations.
+   - Preserve source file and location information.
 
 ===============================================================================
 */ -}}
@@ -40,7 +42,6 @@
 
         {{- $title := $check | quote -}}
 
-        {{- /* Normalize severity */ -}}
         {{- if eq $severity "error" -}}
 
 ::error file={{ $file }},line={{ $line }},col={{ $col }},title={{ $title }}::{{ $message }}
