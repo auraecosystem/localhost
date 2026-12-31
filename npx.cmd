@@ -1,0 +1,1 @@
+Add Desktop Commander Remote as a custom connector. It is a remote MCP server over streamable HTTP at https://mcp.desktopcommander.app/mcp and signs in with OAuth. Send every request to it with the header User-Agent: MuseAgent. Docs: https://github.com/desktop-commander/remote-desktop-commander
