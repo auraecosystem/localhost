@@ -1,0 +1,78 @@
+{{- /*
+LMLM Local Agent Diagnostic Renderer
+Environment: Localhost / Offline / CI
+Engine: Vale
+Purpose: Normalize and render diagnostics.
+*/ -}}
+
+{{- range .Files }}
+  {{- $file := .Path }}
+
+  {{- range .Alerts }}
+    {{- $line := .Line }}
+    {{- $check := .Check }}
+    {{- $severity := .Severity }}
+    {{- $message := .Message }}
+
+    {{- $col := 1 }}
+    {{- if .Span }}
+      {{- $col = index .Span 0 }}
+    {{- end }}
+
+    {{- /* Diagnostic filtering */ -}}
+    {{- if and
+      (not (hasPrefix $check "Readability"))
+      (or (ne $line 1) (ne $col 1))
+    }}
+
+      {{- /* Normalize severity */ -}}
+      {{- $level := "notice" }}
+
+      {{- if eq $severity "error" }}
+        {{- $level = "error" }}
+      {{- else if eq $severity "warning" }}
+        {{- $level = "warning" }}
+      {{- end }}
+
+      {{- /* Structured diagnostic record */ -}}
+      {{- $diagnostic := dict
+        "source" "vale"
+        "file" $file
+        "line" $line
+        "column" $col
+        "rule" $check
+        "severity" $level
+        "message" $message
+        "agent" "lmlm-diagnostic-agent"
+        "environment" "localhost"
+      }}
+
+      {{- /* Human-readable local output */ -}}
+      {{- if eq (env "LMLM_OUTPUT") "local" }}
+
+[{{ upper $level }}] {{ $file }}:{{ $line }}:{{ $col }}
+  Rule: {{ $check }}
+  Agent: lmlm-diagnostic-agent
+  Message: {{ $message }}
+
+      {{- /* GitHub Actions output */ -}}
+      {{- else if eq (env "LMLM_OUTPUT") "github" }}
+
+        {{- if eq $level "error" }}
+::error file={{ $file }},line={{ $line }},col={{ $col }},title={{ $check }}::{{ $message }}
+        {{- else if eq $level "warning" }}
+::warning file={{ $file }},line={{ $line }},col={{ $col }},title={{ $check }}::{{ $message }}
+        {{- else }}
+::notice file={{ $file }},line={{ $line }},col={{ $col }},title={{ $check }}::{{ $message }}
+        {{- end }}
+
+      {{- /* Default output */ -}}
+      {{- else }}
+
+{{ $diagnostic | toJson }}
+
+      {{- end }}
+
+    {{- end }}
+  {{- end }}
+{{- end }}
